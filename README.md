@@ -51,7 +51,7 @@ mvn archetype:generate -B -DarchetypeGroupId="org.selenide" -DarchetypeArtifactI
 
 ### Content of the project
 
-The project consists of one simple **GoogleTest** class, two PageObject/PageWidgets: **GoogleSearch** and **SearchResults**, and default configuration parameters in **pom.xml**
+The project consists of one simple **DropdownTest** class (running against https://selenide.org/test-page/), two PageObject/PageWidgets: **TestPages** and **HeroSelection**, and default configuration parameters in **pom.xml**
 
 You can run the tests in Chrome (default)
 

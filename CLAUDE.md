@@ -9,17 +9,17 @@ A Maven archetype (`org.selenide:selenide-junit5-archetype`, packaging `maven-ar
 ## Commands
 
 - `mvn package` — build the archetype jar (this is what CI runs, on JDK 17).
-- `mvn install -Dgpg.skip` — install locally. Plain `mvn install`/`mvn deploy` run `maven-gpg-plugin` in the `verify` phase and need a GPG key; `deploy` to Maven Central (OSSRH) also needs `settings.xml` credentials.
+- `mvn clean install -Dgpg.skip` — install locally. Always include `clean`: template files deleted from `archetype-resources/` otherwise survive in `target/` and still end up in generated projects. Plain `mvn install`/`mvn deploy` run `maven-gpg-plugin` in the `verify` phase and need a GPG key; `deploy` to Maven Central (OSSRH) also needs `settings.xml` credentials.
 - There are no archetype integration tests (`src/test/resources/projects` does not exist), so the build never generates a project. To check a template change, install locally and generate into a scratch directory, then build it:
   ```
-  mvn install -Dgpg.skip
+  mvn clean install -Dgpg.skip
   cd <scratch dir>
   mvn archetype:generate -B -DarchetypeCatalog=local \
     -DarchetypeGroupId=org.selenide -DarchetypeArtifactId=selenide-junit5-archetype -DarchetypeVersion=<version from pom.xml> \
     -DgroupId=com.example -DartifactId=ui-tests
   cd ui-tests && mvn test-compile
   ```
-  (`mvn test` in the generated project opens a real browser and hits google.com.)
+  (`mvn test -Dselenide.headless=true` in the generated project runs the sample `DropdownTest` in Chrome against https://selenide.org/test-page/.)
 
 ## How the template works
 
