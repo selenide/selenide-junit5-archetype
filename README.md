@@ -37,7 +37,7 @@ The archetype is not released as often as Selenide, you can use the newest versi
 mvn archetype:generate -B \
   -DarchetypeGroupId=org.selenide -DarchetypeArtifactId=selenide-junit5-archetype \
   -DgroupId=com.example -DartifactId=ui-tests \
-  -Dselenide_version=6.12.3
+  -Dselenide_version=7.19.3
 ```
 
 #### Windows Command Line
@@ -45,13 +45,13 @@ mvn archetype:generate -B \
 In some cases you might need to put "" around text values to avoid failing builds on Windows. For example:
 
 ```
-mvn archetype:generate -B -DarchetypeGroupId="org.selenide" -DarchetypeArtifactId="selenide-junit5-archetype" -DgroupId="com.example" -DartifactId="ui-tests" -Dselenide_version="6.12.3"
+mvn archetype:generate -B -DarchetypeGroupId="org.selenide" -DarchetypeArtifactId="selenide-junit5-archetype" -DgroupId="com.example" -DartifactId="ui-tests" -Dselenide_version="7.19.3"
 ```
 
 
 ### Content of the project
 
-The project consists of one simple **GoogleTest** class, two PageObject/PageWidgets: **GoogleSearch** and **SearchResults**, and default configuration parameters in **pom.xml**
+The project consists of one simple **DropdownTest** class (running against https://selenide.org/test-page/), two PageObject/PageWidgets: **TestPages** and **HeroSelection**, and default configuration parameters in **pom.xml**
 
 You can run the tests in Chrome (default)
 
